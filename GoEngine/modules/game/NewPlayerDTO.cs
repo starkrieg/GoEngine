@@ -1,0 +1,9 @@
+namespace GoEngine
+{
+    public record NewPlayerDTO(Guid id, string name)
+    {
+        readonly Guid id = id;
+
+        readonly string name = name;
+    }
+}

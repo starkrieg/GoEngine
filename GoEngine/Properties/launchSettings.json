@@ -1,0 +1,11 @@
+"profiles": {
+  "GoEngine": {
+    "commandName": "Project",
+    "dotnetRunMessages": true,
+    "launchBrowser": true,
+    "applicationUrl": "http://localhost:8080;https://localhost:7001", // Change ports here
+    "environmentVariables": {
+      "ASPNETCORE_ENVIRONMENT": "Development"
+    }
+  }
+}

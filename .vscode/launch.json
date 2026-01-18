@@ -1,0 +1,10 @@
+{
+    "configurations": [
+        {
+            "name": "C#: GoEngine Run Proj",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "./GoEngine"
+        }
+    ]
+}
