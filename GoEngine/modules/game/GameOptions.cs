@@ -1,4 +1,4 @@
-namespace GoEngine
+namespace GoEngine.modules.game
 {
     //game options should not be changed after creation
     public record GameOptions

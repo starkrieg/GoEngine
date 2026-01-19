@@ -1,4 +1,8 @@
 ﻿using GoEngine;
+using GoEngine.modules.player;
+using GoEngine.modules.player.@interface;
+using GoEngine.modules.session;
+using GoEngine.modules.session.@interface;
 using Microsoft.AspNetCore.WebSockets;
 using Microsoft.Extensions.Logging;
 
@@ -17,9 +21,9 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddWebSockets(options => { });
 
 builder.Services.AddSingleton<IPlayerService, PlayerService>();
-builder.Services.AddSingleton<IPlayerSessionService, PlayerSessionService>();
-builder.Services.AddSingleton<IGameService, GameService>();
-builder.Services.AddSingleton<GameOrchestrator>();
+builder.Services.AddSingleton<IClientSessionService, ClientSessionService>();
+builder.Services.AddSingleton<IGameSessionService, GameSessionService>();
+builder.Services.AddSingleton<GameOrchestratorService>();
 
 var app = builder.Build();
 

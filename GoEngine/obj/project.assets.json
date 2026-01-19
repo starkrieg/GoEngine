@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\pc\\Projetos\\csharp\\GoEngine\\GoEngine.csproj",
+      "projectUniqueName": "C:\\Users\\pc\\Projetos\\csharp\\GoEngine\\GoEngine\\GoEngine.csproj",
       "projectName": "GoEngine",
-      "projectPath": "C:\\Users\\pc\\Projetos\\csharp\\GoEngine\\GoEngine.csproj",
+      "projectPath": "C:\\Users\\pc\\Projetos\\csharp\\GoEngine\\GoEngine\\GoEngine.csproj",
       "packagesPath": "C:\\Users\\pc\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\pc\\Projetos\\csharp\\GoEngine\\obj\\",
+      "outputPath": "C:\\Users\\pc\\Projetos\\csharp\\GoEngine\\GoEngine\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\pc\\AppData\\Roaming\\NuGet\\NuGet.Config"

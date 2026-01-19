@@ -1,17 +1,19 @@
 using System.Security.Cryptography;
+using GoEngine.modules.board.@enum;
+using GoEngine.modules.board;
 
-namespace GoEngine.modules.game.model
+namespace GoEngine.modules.game
 {
     public class Game
     {
-    	private int boardSize;
-        private NodeBoard currentBoardState;
+    	public readonly int boardSize;
+        public NodeBoard currentBoardState { get; private set; }
 
         //history of board states - TODO make these immutable
-        private List<NodeBoard> boardHistory = [];
+        public List<NodeBoard> boardHistory { get; private set; } = [];
 
         //last move in [X,Y]
-        private int[] LastMove = new int[]{ -1 , -1 };
+        public int[] LastMove { get; private set; } = new int[]{ -1 , -1 };
         
         public bool IsLastMoveAPass { get; private set; } = false;
 
