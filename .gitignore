@@ -1,4 +1,4 @@
 .goengine.code-workspace
 
-.GoServer\obj
-.GoServer\bin
+/GoServer/obj
+/GoServer/bin
