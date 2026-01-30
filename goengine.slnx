@@ -1,3 +1,3 @@
 <Solution>
-  <Project Path="GoEngine/GoEngine.csproj" />    
+  <Project Path="GoServer/GoServer.csproj" />    
 </Solution>

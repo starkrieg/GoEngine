@@ -1,0 +1,36 @@
+// Based on ServerController.cs
+
+// Returns information on the server
+// Number of games and players
+GET {url}/api/go/info
+
+// Return information on a specific game
+// Players, board, scores, etc
+/// INPUT
+// id = a string that identifies the game
+GET {url}/api/go/game/{id}
+
+// Registers a player into the server
+// A requirement for actually playing
+// INPUT
+{
+    "name: {a player name}
+}
+// RESPONSE
+{
+    "id": {this player unique id, store it}
+}
+POST {url}/api/go/register-player
+
+// Enter a player into the lobby for matchmaking
+// This will try to open a websocket connection
+// Game start/end and player moves will be relayed via this websocket connection
+// INPUT
+{
+    "player": {a player unique id}
+    "prefences": {
+        // options for board size, match against a bot, specific player, etc
+    }
+}
+Websocket POST {url}/api/go/enter-lobby
+

@@ -1,10 +1,10 @@
 {
     "configurations": [
         {
-            "name": "C#: GoEngine Run Proj",
+            "name": "C#: GoServer Run Proj",
             "type": "dotnet",
             "request": "launch",
-            "projectPath": "./GoEngine"
+            "projectPath": "./GoServer"
         }
     ]
 }

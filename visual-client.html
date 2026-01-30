@@ -1,0 +1,107 @@
+<html>
+    <head>
+        <style>
+            /* Simple styling */
+            .players-wrapper {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                height: 50%;
+            }
+
+            .player {
+                padding: 10px; 
+                display: grid;
+                gap: 10px;
+                margin: auto;
+            }
+        </style>
+
+        <script>
+            <!-- Script to make the buttons work -->
+
+            var serverUrl = '';
+
+            function updateServerUrl() {
+                serverUrl = document.getElementById('server-url').value;
+            }
+
+            async function registerLeftPlayer() {
+                const playerName = document.getElementById('left-name-input').value;
+                var retContent = await registerPlayer(playerName);
+                const logsArea = document.getElementById('left-logs')
+                logsArea.append(JSON.stringify(retContent), '\n');
+            }
+
+            async function registerRightPlayer() {
+                const playerName = document.getElementById('right-name-input').value;
+                var retContent = await registerPlayer(playerName);
+                const logsArea = document.getElementById('right-logs')
+                logsArea.append(JSON.stringify(retContent), '\n');
+            }
+
+            async function registerPlayer(playerName) {
+                updateServerUrl();
+                var endpoint = "api/go/register-player";
+                const urlPath = serverUrl + endpoint;
+                const bodyObj = {
+                    "name": playerName
+                }
+                var retContent = undefined;
+                await fetch(urlPath, {
+                    method: 'POST',
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(bodyObj)
+                }).then(async response => {
+                    retContent = await response.json();
+                }).catch(ex => {
+                    retContent = ex;
+                })
+                return retContent;
+            }
+        </script>
+    </head>
+    <body>
+        <div style="display: flex; width: 70%; margin: auto; padding-bottom: 50px;">
+            <label>Server URL:</label>
+            <input id="server-url" />
+        </div>
+        <div class="players-wrapper">
+            <div class="player">
+                <label>Player 1</label>
+                <input id="left-name-input" value="abc"/>
+                
+                <button onclick="registerLeftPlayer()">Register Player</button>
+
+                <button>Open WebSocket Connection</button>
+                
+                <button>[Pending...]</button>
+
+                <textarea id="left-logs"></textarea>
+            </div>
+            <div id="board" style="
+                min-height: 200px;
+                min-width: 200px; 
+                height: 500px;
+                width: 500px; 
+                background-color: gray;
+                margin: auto
+             ">
+
+            </div>
+            <div class="player">
+                <label>Player 2</label>
+                <input id="right-name-input" value="def"/>
+                
+                <button onclick="registerRightPlayer()">Register Player</button>
+
+                <button>Open WebSocket Connection</button>
+                
+                <button>[Pending...]</button>
+
+                <textarea id="right-logs"></textarea>
+            </div>
+        </div>
+    </body>
+</html>
