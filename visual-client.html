@@ -21,22 +21,62 @@
 
             var serverUrl = '';
 
+            var playerLeft = {
+                "id": "",
+                "name": ""
+            };
+
+            var playerRight = {
+                "id": "",
+                "name": ""
+            };
+
             function updateServerUrl() {
                 serverUrl = document.getElementById('server-url').value;
             }
 
+            function updatePlayerLeftLabels() {
+                labelPlayerLeftId = document.getElementById('lb-player-left-id');
+                labelPlayerLeftId.innerText = "Id: " + playerLeft.id;
+
+                labelPlayerLeftName = document.getElementById('lb-player-left-name');
+                labelPlayerLeftName.innerText = playerLeft.name;
+            }
+
+            function updatePlayerRightLabels() {
+                labelPlayerRightId = document.getElementById('lb-player-right-id');
+                labelPlayerRightId.innerText = "Id: " + playerRight.id;
+
+                labelPlayerRightName = document.getElementById('lb-player-right-name');
+                labelPlayerRightName.innerText = playerRight.name;
+            }
+
             async function registerLeftPlayer() {
                 const playerName = document.getElementById('left-name-input').value;
-                var retContent = await registerPlayer(playerName);
+                var response = await registerPlayer(playerName);
+                
+                if (response.status == "200") {
+                    playerLeft.id = response.body.id;
+                    playerLeft.name = response.body.name;
+                    updatePlayerLeftLabels();
+                }
+
                 const logsArea = document.getElementById('left-logs')
-                logsArea.append(JSON.stringify(retContent), '\n');
+                logsArea.append(JSON.stringify(response), '\n');
             }
 
             async function registerRightPlayer() {
                 const playerName = document.getElementById('right-name-input').value;
-                var retContent = await registerPlayer(playerName);
+                var response = await registerPlayer(playerName);
+
+                if (response.status == "200") {
+                    playerRight.id = response.body.id;
+                    playerRight.name = response.body.name;
+                    updatePlayerRightLabels();
+                }
+                
                 const logsArea = document.getElementById('right-logs')
-                logsArea.append(JSON.stringify(retContent), '\n');
+                logsArea.append(JSON.stringify(response), '\n');
             }
 
             async function registerPlayer(playerName) {
@@ -54,9 +94,15 @@
                     },
                     body: JSON.stringify(bodyObj)
                 }).then(async response => {
-                    retContent = await response.json();
+                    retContent = {
+                        "status": response.status,
+                        "body": await response.json()
+                    };
                 }).catch(ex => {
-                    retContent = ex;
+                    retContent = { 
+                        "status": "Error",
+                        "body": ex
+                    };
                 })
                 return retContent;
             }
@@ -65,11 +111,14 @@
     <body>
         <div style="display: flex; width: 70%; margin: auto; padding-bottom: 50px;">
             <label>Server URL:</label>
-            <input id="server-url" />
+            <input id="server-url" value="http://localhost:8080/" />
         </div>
         <div class="players-wrapper">
             <div class="player">
                 <label>Player 1</label>
+                <label id="lb-player-left-id">Id: N/A</label>
+                <label id="lb-player-left-name">N/A</label>
+
                 <input id="left-name-input" value="abc"/>
                 
                 <button onclick="registerLeftPlayer()">Register Player</button>
@@ -92,6 +141,9 @@
             </div>
             <div class="player">
                 <label>Player 2</label>
+                <label id="lb-player-right-id">Id: N/A</label>
+                <label id="lb-player-right-name">N/A</label>
+
                 <input id="right-name-input" value="def"/>
                 
                 <button onclick="registerRightPlayer()">Register Player</button>

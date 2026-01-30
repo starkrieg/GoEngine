@@ -83,6 +83,7 @@ namespace GoServer.modules.session.model
             var response = Encoding.UTF8.GetBytes(jsonResponse);
             // not necessary to wait
             // notify and move on
+            // TODO - check feasibility of changing to Event / Delegate pattern
             this.WebSocket.SendAsync(response, WebSocketMessageType.Text, false, CancellationToken.None);
         }
 
