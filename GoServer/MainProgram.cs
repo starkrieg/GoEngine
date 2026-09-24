@@ -25,11 +25,13 @@ builder.Services.AddSingleton<IClientSessionService, ClientSessionService>();
 builder.Services.AddSingleton<IGameSessionService, GameSessionService>();
 builder.Services.AddSingleton<GameOrchestratorService>();
 
-var app = builder.Build();
-
 builder.WebHost.UseUrls(
     "http://localhost:8080", 
     "https://+:7000"); // Use http://* for all IPs
+
+var app = builder.Build();
+
+app.UseWebSockets();
 
 app.UseRouting();
 

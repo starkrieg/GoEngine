@@ -7,6 +7,7 @@ using GoServer.modules.session.dto;
 using GoServer.modules.session.model;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.AspNetCore.WebSockets;
 using System.Net.WebSockets;
 using System.Runtime.Serialization;
@@ -31,27 +32,41 @@ namespace GoServer.controller
             this.PlayerService = playerService;
         }
 
-        [HttpPost("enter-lobby")]
+        // WebSocket connections are GET
+        [HttpGet("enter-lobby")]
         public async Task<ActionResult> EnterPlayerIntoLobby()
         {
-            // TODO - implement input via post body
-            var playerIdHash = Guid.Empty;
-            var gameOptions = new GameOptions(5);
-        
-            //TODO - get game options from request body
-            //if there is config to play with a specific bot, then it should also start the game
-            //if no game options, then use a default setting
-
+            EnterPlayerLobbyDTO data = new();
+            data.playerId = "019c1005-25b3-71a4-b68c-88d24cb820b3";
             if (!HttpContext.WebSockets.IsWebSocketRequest)
             {
                 return StatusCode(400, "Invalid Websocket request");
             }
 
-            // beyond here, IsWebSocketRequest
-        
+            if (string.IsNullOrWhiteSpace(data.playerId))
+            {
+                throw new Exception("Empty player id not allowed!");
+            }
+
+            Guid tentativePlayerGuid;
+            bool isValidGuid = Guid.TryParse(data.playerId, out tentativePlayerGuid);
+
+            if (!isValidGuid)
+            {
+                throw new Exception("Player id invalid!");
+            }
+
+            //TODO - get game options from request body
+            //if there is config to play with a specific bot, then it should also start the game
+            //if no game options, then use a default setting
+
+            var gameOptions = new GameOptions(5);
+
             using var webSocket = await HttpContext.WebSockets.AcceptWebSocketAsync();
 
-            PlayerWebSocketSession playerSession = GameOrchestrator.EstablishPlayerWebSocketSession(playerIdHash, webSocket, gameOptions);
+            PlayerWebSocketSession playerSession = GameOrchestrator.EstablishPlayerWebSocketSession(tentativePlayerGuid, webSocket, gameOptions);
+
+            // beyond here, IsWebSocketRequest
 
             //handling a session means being inside a loop while the connection is open
             await playerSession.HandleSession();

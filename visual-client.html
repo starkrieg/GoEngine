@@ -81,11 +81,11 @@
 
             async function registerPlayer(playerName) {
                 updateServerUrl();
-                var endpoint = "api/go/register-player";
-                const urlPath = serverUrl + endpoint;
+                var endpoint = "/api/go/register-player";
+                const urlPath = "http://" + serverUrl + endpoint;
                 const bodyObj = {
                     "name": playerName
-                }
+                };
                 var retContent = undefined;
                 await fetch(urlPath, {
                     method: 'POST',
@@ -103,15 +103,76 @@
                         "status": "Error",
                         "body": ex
                     };
-                })
+                });
                 return retContent;
+            }
+
+            async function openLeftWebSocketConnection() {
+                updateServerUrl();
+                var endpoint = "/api/go/enter-lobby";
+                const urlPath = "ws://" + serverUrl + endpoint;
+                const bodyObj = {
+                    "playerId": playerLeft.id
+                };
+                var retContent = undefined;
+
+                // open websocket connection
+                const socket = new WebSocket(urlPath);
+
+                // Listen for the connection to be established
+                socket.addEventListener('open', (event) => {
+                    console.log('WebSocket connection established.');
+                    socket.send('Hello Server!'); // Send a message to the server
+                });
+
+                // Listen for messages from the server
+                socket.addEventListener('message', (event) => {
+                    console.log('Message from server:', event.data);
+                });
+
+                // Listen for errors
+                socket.addEventListener('error', (event) => {
+                    console.error('WebSocket error:', event);
+                });
+
+                // Listen for the connection to be closed
+                socket.addEventListener('close', (event) => {
+                    if (event.wasClean) {
+                        console.log(`Connection closed cleanly, code=${event.code}, reason=${event.reason}`);
+                    } else {
+                        // e.g. server process killed or network down
+                        console.log('Connection died');
+                    }
+                });
+
+                // To manually close the connection later
+                // socket.close();
+
+                // await fetch(urlPath, {
+                //     method: 'POST',
+                //     headers: {
+                //         "Content-Type": "application/json",
+                //     },
+                //     body: JSON.stringify(bodyObj)
+                // }).then(async response => {
+                //     retContent = {
+                //         "status": response.status,
+                //         "body": await response.json()
+                //     };
+                // }).catch(ex => {
+                //     retContent = { 
+                //         "status": "Error",
+                //         "body": ex
+                //     };
+                // });
+                //return retContent;
             }
         </script>
     </head>
     <body>
         <div style="display: flex; width: 70%; margin: auto; padding-bottom: 50px;">
             <label>Server URL:</label>
-            <input id="server-url" value="http://localhost:8080/" />
+            <input id="server-url" value="localhost:8080" />
         </div>
         <div class="players-wrapper">
             <div class="player">
@@ -123,7 +184,7 @@
                 
                 <button onclick="registerLeftPlayer()">Register Player</button>
 
-                <button>Open WebSocket Connection</button>
+                <button onclick="openLeftWebSocketConnection()">Open WebSocket Connection</button>
                 
                 <button>[Pending...]</button>
 
